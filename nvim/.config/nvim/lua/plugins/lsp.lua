@@ -1,0 +1,146 @@
+return {
+    {
+        "williamboman/mason.nvim",
+        build = ":MasonUpdate",
+        config = function()
+            require("mason").setup()
+        end,
+    },
+
+    {
+        "williamboman/mason-lspconfig.nvim",
+        dependencies = { "williamboman/mason.nvim" },
+        config = function()
+            require("mason-lspconfig").setup({
+                ensure_installed = { "gopls", "lua_ls" },
+                automatic_installation = true,
+            })
+        end,
+    },
+
+    {
+        "ThePrimeagen/refactoring.nvim",
+        dependencies = {
+            "nvim-lua/plenary.nvim",
+            "nvim-treesitter/nvim-treesitter",
+        },
+        keys = {
+            { "<leader>rv", function() require("refactoring").refactor("Extract Variable") end, mode = "x", desc = "Extract Variable" },
+            { "<leader>rf", function() require("refactoring").refactor("Extract Function") end, mode = "x", desc = "Extract Function" },
+            { "<leader>ri", function() require("refactoring").refactor("Inline Variable") end,  mode = { "n", "x" }, desc = "Inline Variable" },
+        },
+        opts = {},
+    },
+
+    {
+        "neovim/nvim-lspconfig",
+        dependencies = {
+            "williamboman/mason.nvim",
+            "williamboman/mason-lspconfig.nvim",
+            "hrsh7th/cmp-nvim-lsp",
+            "hrsh7th/cmp-buffer",
+            "hrsh7th/cmp-path",
+            "hrsh7th/cmp-cmdline",
+            "hrsh7th/nvim-cmp",
+        },
+        config = function()
+            local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+            -- Keymaps globais
+            vim.keymap.set("n", "gd", vim.lsp.buf.definition, { noremap = true })
+            vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { noremap = true })
+            vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { noremap = true })
+            vim.keymap.set("n", "gr", vim.lsp.buf.references, { noremap = true })
+            vim.keymap.set("n", "K", vim.lsp.buf.hover, { noremap = true })
+            vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { noremap = true })
+            vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { noremap = true })
+
+            -- Diagnóstico navigation
+            vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Prev diagnostic" })
+            vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+            vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Diagnostic float" })
+            vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics to loclist" })
+
+            -- Inlay hints toggle
+            vim.keymap.set("n", "<leader>li", function()
+                vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+            end, { desc = "Toggle inlay hints" })
+
+            -- Diagnósticos
+            vim.diagnostic.config({
+                virtual_text = true,
+                underline = true,
+            })
+
+            vim.lsp.config("lua_ls", {
+                cmd = { "lua-language-server" },
+                filetypes = { "lua" },
+                root_dir = function(fname)
+                    return vim.fn.getcwd()
+                end,
+                capabilities = capabilities,
+                settings = {
+                    Lua = {
+                        runtime = {
+                            version = "LuaJIT",
+                            path = vim.split(package.path, ";"),
+                        },
+                        diagnostics = {
+                            globals = { "vim" },
+                        },
+                        workspace = {
+                            checkThirdParty = false,
+                        },
+                        telemetry = {
+                            enable = false,
+                        },
+                    },
+                },
+            })
+
+            vim.lsp.config("gopls", {
+                cmd = { "gopls" },
+                filetypes = { "go", "gomod", "gowork" },
+                root_markers = { "go.work", "go.mod", ".git" },
+                capabilities = capabilities,
+                settings = {
+                    gopls = {
+                        gofumpt = true,
+                        completeUnimported = true,
+                        usePlaceholders = false,
+                        analyses = {
+                            unusedparams = true,
+                            shadow = true,
+                            unusedwrite = true,
+                            unusedvariable = true,
+                            nilness = true,
+                            useany = true,
+                        },
+                        staticcheck = true,
+                        vulncheck = "Imports",
+                        semanticTokens = true,
+                        hints = {
+                            assignVariableTypes = true,
+                            compositeLiteralFields = true,
+                            compositeLiteralTypes = true,
+                            constantValues = true,
+                            functionTypeParameters = true,
+                            parameterNames = true,
+                            rangeVariableTypes = true,
+                        },
+                        codelenses = {
+                            gc_details = true,
+                            generate = true,
+                            run_govulncheck = true,
+                            test = true,
+                            tidy = true,
+                        },
+                    },
+                },
+            })
+
+            vim.lsp.enable("gopls")
+            vim.lsp.enable("lua_ls")
+        end,
+    },
+}
