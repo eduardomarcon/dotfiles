@@ -12,7 +12,14 @@ return {
         dependencies = { "williamboman/mason.nvim" },
         config = function()
             require("mason-lspconfig").setup({
-                ensure_installed = { "gopls", "lua_ls" },
+                ensure_installed = {
+                    "gopls",
+                    "lua_ls",
+                    "biome",
+                    "cssls",
+                    "jsonls",
+                    "html",
+                },
                 automatic_installation = true,
             })
         end,
@@ -139,8 +146,70 @@ return {
                 },
             })
 
+            vim.lsp.config("biome", {
+                cmd = { "biome", "lsp-proxy" },
+                filetypes = {
+                    "javascript", "javascriptreact",
+                    "typescript", "typescriptreact",
+                    "json", "jsonc",
+                    "css",
+                },
+                root_markers = { "biome.json", "biome.jsonc" },
+                capabilities = capabilities,
+            })
+
+            vim.lsp.config("cssls", {
+                cmd = { "vscode-css-language-server", "--stdio" },
+                filetypes = { "css", "scss", "less" },
+                root_markers = { "package.json", ".git" },
+                capabilities = capabilities,
+            })
+
+            vim.lsp.config("jsonls", {
+                cmd = { "vscode-json-language-server", "--stdio" },
+                filetypes = { "json", "jsonc" },
+                root_markers = { ".git" },
+                capabilities = capabilities,
+            })
+
+            vim.lsp.config("html", {
+                cmd = { "vscode-html-language-server", "--stdio" },
+                filetypes = { "html" },
+                root_markers = { "package.json", ".git" },
+                capabilities = capabilities,
+            })
+
             vim.lsp.enable("gopls")
             vim.lsp.enable("lua_ls")
+            vim.lsp.enable("biome")
+            vim.lsp.enable("cssls")
+            vim.lsp.enable("jsonls")
+            vim.lsp.enable("html")
         end,
+    },
+
+    {
+        "pmizio/typescript-tools.nvim",
+        dependencies = {
+            "nvim-lua/plenary.nvim",
+            "neovim/nvim-lspconfig",
+        },
+        ft = { "typescript", "typescriptreact", "javascript", "javascriptreact" },
+        opts = {
+            settings = {
+                tsserver_file_preferences = {
+                    includeInlayParameterNameHints = "all",
+                    includeInlayFunctionParameterTypeHints = true,
+                    includeInlayVariableTypeHints = true,
+                    includeInlayPropertyDeclarationTypeHints = true,
+                    includeInlayFunctionLikeReturnTypeHints = true,
+                    includeInlayEnumMemberValueHints = true,
+                },
+                jsx_close_tag = {
+                    enable = true,
+                    filetypes = { "javascriptreact", "typescriptreact" },
+                },
+            },
+        },
     },
 }

@@ -6,8 +6,9 @@ return {
         "antoinemadec/FixCursorHold.nvim",
         "nvim-treesitter/nvim-treesitter",
         "fredrikaverpil/neotest-golang",
+        "marilari88/neotest-vitest",
     },
-    ft = { "go" },
+    ft = { "go", "typescript", "typescriptreact", "javascript", "javascriptreact" },
     config = function()
         local neotest = require("neotest")
 
@@ -16,6 +17,7 @@ return {
                 require("neotest-golang")({
                     dap_go_enabled = true,
                 }),
+                require("neotest-vitest"),
             },
         })
 

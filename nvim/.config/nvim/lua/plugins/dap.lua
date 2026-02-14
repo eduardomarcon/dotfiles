@@ -4,6 +4,7 @@ return {
         dependencies = {
             "rcarriga/nvim-dap-ui",
             "nvim-neotest/nvim-nio",
+            "williamboman/mason.nvim",
         },
         config = function()
             local dap = require("dap")
@@ -60,6 +61,37 @@ return {
                     args = {},
                 },
             }
+
+            -- JS/TS debug adapter (install via :MasonInstall js-debug-adapter)
+            pcall(function()
+                local js_debug_path = require("mason-registry")
+                    .get_package("js-debug-adapter")
+                    :get_install_path() .. "/js-debug/src/dapDebugServer.js"
+
+                dap.adapters["pwa-chrome"] = {
+                    type = "server",
+                    host = "localhost",
+                    port = "${port}",
+                    executable = {
+                        command = "node",
+                        args = { js_debug_path, "${port}" },
+                    },
+                }
+
+                dap.configurations.typescriptreact = {
+                    {
+                        type = "pwa-chrome",
+                        request = "launch",
+                        name = "Launch Chrome (Vite)",
+                        url = "http://localhost:5173",
+                        webRoot = "${workspaceFolder}",
+                        sourceMaps = true,
+                    },
+                }
+                dap.configurations.typescript = dap.configurations.typescriptreact
+                dap.configurations.javascript = dap.configurations.typescriptreact
+                dap.configurations.javascriptreact = dap.configurations.typescriptreact
+            end)
 
             dapui.setup({
                 icons = { expanded = "▾", collapsed = "▸" },
