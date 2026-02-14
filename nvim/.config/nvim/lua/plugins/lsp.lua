@@ -19,6 +19,8 @@ return {
                     "cssls",
                     "jsonls",
                     "html",
+                    "sqls",
+                    "delve",
                 },
                 automatic_installation = true,
             })
@@ -179,12 +181,20 @@ return {
                 capabilities = capabilities,
             })
 
+            vim.lsp.config("sqls", {
+                cmd = { "sqls" },
+                filetypes = { "sql", "mysql" },
+                root_markers = { ".git" },
+                capabilities = capabilities,
+            })
+
             vim.lsp.enable("gopls")
             vim.lsp.enable("lua_ls")
             vim.lsp.enable("biome")
             vim.lsp.enable("cssls")
             vim.lsp.enable("jsonls")
             vim.lsp.enable("html")
+            vim.lsp.enable("sqls")
         end,
     },
 

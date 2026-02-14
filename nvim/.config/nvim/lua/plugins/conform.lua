@@ -15,6 +15,7 @@ return {
                 json = { "biome" },
                 jsonc = { "biome" },
                 css = { "biome" },
+                sql = { "sql_formatter" },
             },
             format_on_save = {
                 timeout_ms = 3000,
