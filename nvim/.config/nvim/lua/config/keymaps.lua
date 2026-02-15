@@ -4,6 +4,14 @@ local opts = { noremap = true, silent = true }
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- general
+keymap("i", "kj", "<Esc>")
+keymap("i", ";s", "<Esc>:w<CR>", { desc = "save file" })
+keymap({ "n", "i" }, ";q", "<Esc>:wq<CR>", { desc = "save file and quit" })
+keymap("n", ";a", "<Esc>:qall<CR>", { desc = "quit all" })
+
+keymap("n", "<C-c>", ":nohl<CR>", { desc = "Clear search hl", silent = true })
+
 keymap("n", "<leader><leader>", function()
     vim.cmd("so")
 end)
@@ -32,9 +40,14 @@ keymap("n", "<leader>Y", [["+Y]], opts)
 -- leader d delete wont remember as yanked/clipboard when delete pasting
 keymap({ "n", "v" }, "<leader>d", [["_d]])
 
--- ctrl c as escape cuz Im lazy to reach up to the esc key
-keymap("i", "<C-c>", "<Esc>")
-keymap("n", "<C-c>", ":nohl<CR>", { desc = "Clear search hl", silent = true })
+-- movements
+keymap("i", "<C-b>", "<ESC>^i", { desc = "move beginning of line" })
+keymap("i", "<C-e>", "<End>", { desc = "move end of line" })
+keymap("i", "<C-h>", "<Left>", { desc = "move left" })
+keymap("i", "<C-l>", "<Right>", { desc = "move right" })
+keymap("i", "<C-j>", "<Down>", { desc = "move down" })
+keymap("i", "<C-k>", "<Up>", { desc = "move up" })
+
 -- format without prettier using the built in
 keymap("n", "<leader>f", vim.lsp.buf.format)
 

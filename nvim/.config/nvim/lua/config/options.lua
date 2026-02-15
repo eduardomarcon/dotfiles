@@ -19,6 +19,7 @@ vim.opt.wrap = false
 -- Always hard wrap at 80 characters in every file
 vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
     callback = function()
+        if vim.bo.buftype ~= "" then return end
         vim.opt_local.textwidth = 80
         vim.opt_local.formatoptions:append("t") -- wrap text
         vim.opt_local.smartindent = false

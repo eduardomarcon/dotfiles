@@ -44,57 +44,28 @@ return {
         end,
     },
 
-    -- {
-    --     "github/copilot.vim",
-    --     event = "InsertEnter",
-    --     config = function()
-    --         vim.g.copilot_no_tab_map = true
-    --
-    --         vim.keymap.set("i", "<Right>", function()
-    --             local suggestion = vim.fn["copilot#GetDisplayedSuggestion"]()
-    --             if suggestion.text ~= "" then
-    --                 return vim.fn["copilot#Accept"]("\\<CR>")
-    --             else
-    --                 return vim.api.nvim_replace_termcodes("<Right>", true, false, true)
-    --             end
-    --         end, { expr = true, replace_keycodes = false, desc = "Accept Copilot suggestion or move right" })
-    --
-    --         vim.keymap.set("i", "<Esc>", function()
-    --             local suggestion = vim.fn["copilot#GetDisplayedSuggestion"]()
-    --             if suggestion.text ~= "" then
-    --                 return "<Plug>(copilot-dismiss)"
-    --             else
-    --                 return vim.api.nvim_replace_termcodes("<Esc>", true, false, true)
-    --             end
-    --         end, { expr = true, replace_keycodes = false, desc = "Dismiss Copilot or exit insert" })
-    --     end,
-    -- },
-
     {
-        "yetone/avante.nvim",
-        event = "VeryLazy",
-        version = false,
-        build = "make",
-        dependencies = {
-            "nvim-treesitter/nvim-treesitter",
-            "stevearc/dressing.nvim",
-            "nvim-lua/plenary.nvim",
-            "MunifTanjim/nui.nvim",
+      "coder/claudecode.nvim",
+      dependencies = { "folke/snacks.nvim" },
+      config = true,
+      keys = {
+        { "<leader>a", nil, desc = "AI/Claude Code" },
+        { "<leader>ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
+        { "<leader>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
+        { "<leader>ar", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },
+        { "<leader>aC", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude" },
+        { "<leader>am", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select Claude model" },
+        { "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer" },
+        { "<leader>as", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send to Claude" },
+        {
+          "<leader>as",
+          "<cmd>ClaudeCodeTreeAdd<cr>",
+          desc = "Add file",
+          ft = { "NvimTree", "neo-tree", "oil", "minifiles", "netrw" },
         },
-        opts = {
-            provider = vim.env.ANTHROPIC_API_KEY and "claude" or "copilot",
-            providers = {
-                claude = {
-                    model = "claude-sonnet-4-5-20250929",
-                },
-                copilot = {
-                    model = "claude-sonnet-4-5-20250929",
-                },
-            },
-        },
-        keys = {
-            { "<leader>aa", "<cmd>AvanteToggle<cr>", desc = "Avante: Toggle" },
-            { "<leader>aa", "<cmd>AvanteToggle<cr>", desc = "Avante: Toggle", mode = "v" },
-        },
-    },
+        -- Diff management
+        { "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
+        { "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
+      },
+    }
 }

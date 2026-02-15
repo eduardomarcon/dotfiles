@@ -10,24 +10,46 @@ return {
             local dapui = require("dapui")
 
             dap.adapters.delve = {
-                type = "server",
-                port = "${port}",
-                executable = {
-                    command = vim.fn.exepath("dlv"),
-                    args = { "dap", "-l", "127.0.0.1:${port}" },
-                    detached = vim.fn.has("win32") == 0,
-                },
+                type = "executable",
+                command = vim.fn.exepath("dlv"),
+                args = { "dap" },
             }
+
+            local function load_env(file)
+                local env = {}
+                local path = vim.fn.getcwd() .. "/" .. file
+                if vim.fn.filereadable(path) == 1 then
+                    for _, line in ipairs(vim.fn.readfile(path)) do
+                        local key, val = line:match("^([%w_]+)=(.+)$")
+                        if key then
+                            env[key] = val
+                        end
+                    end
+                end
+                return env
+            end
 
             dap.configurations.go = {
                 {
                     type = "delve",
-                    name = "Debug",
+                    name = "Debug (cmd/server)",
+                    mode = "debug",
+                    request = "launch",
+                    program = "${workspaceFolder}/cmd/server",
+                    cwd = "${workspaceFolder}",
+                    env = function() return load_env("variables.env") end,
+                    args = {},
+                    showLog = true,
+                    console = "internalConsole",
+                    outputMode = "remote",
+                },
+                {
+                    type = "delve",
+                    name = "Debug (current file dir)",
                     mode = "debug",
                     request = "launch",
                     program = "${fileDirname}",
                     args = {},
-                    showLog = false,
                 },
                 {
                     type = "delve",
@@ -53,10 +75,9 @@ return {
                     },
                     {
                         elements = {
-                            { id = "repl",    size = 0.5 },
-                            { id = "console", size = 0.5 },
+                            { id = "repl", size = 1 },
                         },
-                        size = 10,
+                        size = 15,
                         position = "bottom",
                     },
                 },
@@ -82,6 +103,17 @@ return {
             vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { noremap = true, desc = "Toggle Breakpoint" })
             vim.keymap.set("n", "<leader>du", dapui.toggle, { noremap = true, desc = "Toggle UI" })
             vim.keymap.set("n", "<leader>dt", dap.terminate, { noremap = true, desc = "Terminate" })
+            local dap_maximized = false
+            vim.keymap.set("n", "<leader>dm", function()
+                if dap_maximized then
+                    dapui.close()
+                    dapui.open()
+                    dap_maximized = false
+                else
+                    vim.cmd("wincmd _ | wincmd |")
+                    dap_maximized = true
+                end
+            end, { noremap = true, desc = "Toggle maximize panel" })
         end,
     },
 
