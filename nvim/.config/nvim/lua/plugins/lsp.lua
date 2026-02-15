@@ -20,7 +20,6 @@ return {
                     "jsonls",
                     "html",
                     "sqls",
-                    "delve",
                 },
                 automatic_installation = true,
             })
