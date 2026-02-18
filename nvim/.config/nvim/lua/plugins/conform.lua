@@ -17,10 +17,15 @@ return {
                 css = { "biome" },
                 sql = { "sql_formatter" },
             },
-            format_on_save = {
-                timeout_ms = 3000,
-                lsp_fallback = true,
-            },
+            format_on_save = function(bufnr)
+                if vim.bo[bufnr].buftype ~= "" then
+                    return
+                end
+                return {
+                    timeout_ms = 3000,
+                    lsp_fallback = true,
+                }
+            end,
             formatters = {
                 golines = {
                     prepend_args = { "--base-formatter=gofumpt" },
