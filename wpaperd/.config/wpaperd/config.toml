@@ -1,0 +1,15 @@
+
+[eDP-1]
+path = "~/Pictures/Wallpapers"
+mode = "fit"
+group = 1
+
+[DVI-I-1]
+path = "~/Pictures/Wallpapers"
+mode = "fit"
+group = 1
+
+[DVI-I-2]
+path = "~/Pictures/Wallpapers"
+mode = "fit"
+group = 1
