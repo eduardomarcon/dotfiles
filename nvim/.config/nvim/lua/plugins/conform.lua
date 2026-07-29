@@ -18,7 +18,8 @@ return {
                 sql = { "sql_formatter" },
             },
             format_on_save = function(bufnr)
-                if vim.bo[bufnr].buftype ~= "" then
+                -- Don't format special buffers or SQL files on save
+                if vim.bo[bufnr].buftype ~= "" or vim.bo[bufnr].filetype == "sql" then
                     return
                 end
                 return {

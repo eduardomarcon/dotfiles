@@ -31,11 +31,12 @@ return {
         dependencies = {
             "nvim-lua/plenary.nvim",
             "nvim-treesitter/nvim-treesitter",
+            "lewis6991/async.nvim",
         },
         keys = {
-            { "<leader>rv", function() require("refactoring").refactor("Extract Variable") end, mode = "x", desc = "Extract Variable" },
-            { "<leader>rf", function() require("refactoring").refactor("Extract Function") end, mode = "x", desc = "Extract Function" },
-            { "<leader>ri", function() require("refactoring").refactor("Inline Variable") end,  mode = { "n", "x" }, desc = "Inline Variable" },
+            { "<leader>cv", function() return require("refactoring").extract_var() end, mode = "x", expr = true, desc = "Extract Variable" },
+            { "<leader>cf", function() return require("refactoring").extract_func() end, mode = "x", expr = true, desc = "Extract Function" },
+            { "<leader>ci", function() return require("refactoring").inline_var() end,  mode = { "n", "x" }, expr = true, desc = "Inline Variable" },
         },
         opts = {},
     },
@@ -60,7 +61,7 @@ return {
             vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { noremap = true })
             vim.keymap.set("n", "gr", vim.lsp.buf.references, { noremap = true })
             vim.keymap.set("n", "K", vim.lsp.buf.hover, { noremap = true })
-            vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { noremap = true })
+            vim.keymap.set("n", "<leader>cn", vim.lsp.buf.rename, { noremap = true })
             vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { noremap = true })
 
             -- Diagnóstico navigation

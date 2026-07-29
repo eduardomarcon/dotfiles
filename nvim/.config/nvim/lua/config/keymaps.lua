@@ -7,7 +7,7 @@ vim.g.maplocalleader = " "
 -- general
 keymap("i", "kj", "<Esc>")
 keymap({ "n", "i" }, ";s", "<Esc>:w<CR>", { desc = "save file" })
-keymap({ "n", "i" }, ";q", "<Esc>:wq<CR>", { desc = "save file and quit" })
+keymap({ "n", "i" }, ";q", "<Esc>:q<CR>", { desc = "quit" })
 keymap("n", ";a", "<Esc>:qall<CR>", { desc = "quit all" })
 
 keymap("n", "<C-c>", ":nohl<CR>", { desc = "Clear search hl", silent = true })
