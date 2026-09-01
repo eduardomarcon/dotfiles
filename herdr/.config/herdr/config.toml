@@ -1,0 +1,132 @@
+onboarding = false
+
+[theme]
+# tmux ran on the terminal's own palette (bg=default, fg=default, ANSI blue accents)
+name = "gruvbox"
+
+auto_switch = false
+[theme.custom]
+# The active tab is drawn as panel_bg text on an accent background, so panel_bg
+# has to be dark for it to read - same colors as status-left's "#[fg=black,bg=blue]"
+panel_bg = "black"
+
+[terminal]
+# Matches -c "#{pane_current_path}" on every split, window, and session
+new_cwd = "follow"
+shell_mode = "auto"
+
+[keys]
+prefix = "ctrl+a"
+
+# Config and help
+reload_config = "prefix+q"
+help = "prefix+?"
+workspace_picker = "prefix+w"
+settings = "prefix+s"
+goto = "prefix+g"
+detach = "prefix+d"
+
+# Copy mode
+copy_mode = "prefix+["
+
+# Panes
+split_horizontal = ["prefix+minus", "alt+enter"]
+split_vertical = ["prefix+|", "alt+shift+enter"]
+close_pane = ["prefix+x", "alt+esc"]
+zoom = "prefix+m"
+last_pane = "prefix+;"
+
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+
+# macOS-safe resize flow: Ctrl+A, then R, then arrow keys.
+resize_mode = "prefix+r"
+
+# No tmux equivalent; herdr's default prefix+shift+p is taken by previous session
+rename_pane = "prefix+shift+o"
+
+# Windows -> tabs
+new_tab = "prefix+c"
+rename_tab = "prefix+shift+t"
+close_tab = "prefix+shift+x"
+switch_tab = ["prefix+1..9", "alt+1..9"]
+previous_tab = ["prefix+p", "alt+left"]
+next_tab = ["prefix+n", "alt+right"]
+
+# Like swap-window -t -1/+1 on M-S-Left/Right
+move_tab_previous = "alt+shift+left"
+move_tab_next = "alt+shift+right"
+
+# Sessions -> workspaces
+new_workspace = "prefix+shift+c"
+rename_workspace = "prefix+shift+r"
+close_workspace = "prefix+shift+k"
+previous_workspace = "prefix+shift+p"
+next_workspace = "prefix+shift+n"
+
+# [session]
+# resume_agents_on_restore = true
+
+[ui]
+# tmux drew single-line dividers between adjacent panes and no outer frame.
+pane_gaps = false
+pane_outer_borders = false
+
+# tmux had no scrollbar column beside its panes.
+pane_scrollbars = false
+
+# kill-window and kill-session never asked.
+confirm_close = false
+
+# automatic-rename gave windows a name without prompting.
+prompt_new_tab_name = false
+
+# set -g mouse on.
+mouse_capture = true
+
+# status-right had the zoom flag followed by #h.
+tab_bar_right = [{ type = "zoom" }, { type = "hostname" }]
+
+# set-titles used the host and workspace name.
+window_title = "{hostname}: {workspace}"
+status_indicators = "symbols"
+
+show_agent_labels_on_pane_borders = true
+
+agent_panel_sort = "spaces"
+
+[ui.toast]
+delivery = "herdr"
+delay_seconds = 1
+
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "atuin.history-popup.shell-history"
+description = "Open Atuin history search"
+
+[[keys.command]]
+key = "prefix+shift+m"
+type = "plugin_action"
+command = "ray.plugin-manager.open"
+description = "open plugin manager"
+
+[[keys.command]]
+key = "prefix+shift+l"
+type = "shell"
+command = "herdr plugin action invoke open-dashboard --plugin llmtrim.proxy"
+description = "llmtrim: savings dashboard"
+
+[[keys.command]]
+key = "prefix+shift+s"
+type = "shell"
+command = "herdr plugin action invoke summary --plugin llmtrim.proxy"
+description = "llmtrim: session savings"
+
+[[keys.command]]
+key = "prefix+shift+i"
+type = "shell"
+command = "herdr plugin action invoke diagnose --plugin llmtrim.proxy"
+description = "llmtrim: diagnose"
