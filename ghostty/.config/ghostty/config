@@ -1,0 +1,41 @@
+# By default Reload config with shft + cmd + ,
+# background-opacity = 0.88
+background-blur-radius = 25
+
+font-family = JetBrainsMonoNL Nerd Font
+font-size = 14
+font-feature = -liga,-calt,-dlig
+cursor-style = block
+cursor-style-blink = false
+cursor-color = cell-foreground
+cursor-text = cell-background
+
+macos-titlebar-style = hidden
+macos-option-as-alt = true
+
+unfocused-split-opacity = 0.55
+split-divider-color = #524f67
+
+macos-titlebar-style = hidden
+macos-option-as-alt = true
+mouse-hide-while-typing = true
+
+# confirm-close-surface = false
+# window-decoration = none
+window-padding-x = 12
+window-padding-y = 2
+# window-padding-balance = true
+
+auto-update = check
+auto-update-channel = stable
+
+# extras
+shell-integration-features = no-cursor
+copy-on-select = clipboard
+# cmd or alt c copy (not vim yank)
+
+# Custom Keybinds & Config (super = cmd key on mac)
+# For Simple Keybinds
+keybind = ctrl+bracket_left=text:\x1b
+keybind = super+i=inspector:toggle
+keybind = ctrl+space>[=reload_config
