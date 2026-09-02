@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["@dietrichgebert/ponytail"],
+  "mcp": {
+    "daisyui-gitmcp": {
+      "type": "remote",
+      "url": "https://gitmcp.io/saadeghi/daisyui",
+      "enabled": true
+    }
+  },
+  "agent": {
+    "code-reviewer": {
+      "description": "reviews code for best practices and potential issues",
+      "mode": "subagent",
+      "prompt": "/use-modern-go analyse only the changed lines in my Go files",
+      "tools": {
+        "write": false,
+        "edit": false
+      }
+    }
+  }
+}
